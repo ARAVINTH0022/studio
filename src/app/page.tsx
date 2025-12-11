@@ -38,28 +38,35 @@ export default async function Home() {
 
   return (
     <div className="flex flex-col">
-      <section className="relative h-[60vh] w-full">
+       <section className="relative flex h-[80vh] w-full items-center justify-center overflow-hidden">
         {heroImage && (
           <Image
             src={heroImage.imageUrl}
             alt={heroImage.description}
             fill
-            className="object-cover"
+            className="object-cover opacity-20"
             priority
             data-ai-hint={heroImage.imageHint}
           />
         )}
-        <div className="absolute inset-0 bg-primary/70" />
-        <div className="relative z-10 flex h-full flex-col items-center justify-center text-center text-primary-foreground">
-          <h1 className="text-4xl font-bold md:text-6xl">
-            Innovating for a Digital Future
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg md:text-xl">
-            Ashan Tech Labs pioneers transformative technology solutions, blending creativity with cutting-edge engineering to shape tomorrow's digital landscape.
-          </p>
-          <Button asChild className="mt-8 bg-accent text-accent-foreground hover:bg-accent/90" size="lg">
-            <Link href="/services">Our Services</Link>
-          </Button>
+        <div 
+          className="relative z-10 flex flex-col items-center justify-center text-center text-foreground p-4"
+          style={{ transformStyle: 'preserve-3d', transform: 'perspective(1000px)' }}
+        >
+          <div
+            className="rounded-lg border bg-background/50 p-8 shadow-2xl backdrop-blur-sm"
+            style={{ transform: 'rotateY(-10deg) rotateX(10deg)' }}
+          >
+            <h1 className="text-4xl font-bold md:text-6xl text-primary" style={{ textShadow: '0 0 15px hsl(var(--primary))' }}>
+              Innovating for a Digital Future
+            </h1>
+            <p className="mt-4 max-w-2xl text-lg md:text-xl text-foreground/80">
+              Ashan Tech Labs pioneers transformative technology solutions, blending creativity with cutting-edge engineering to shape tomorrow's digital landscape.
+            </p>
+            <Button asChild className="mt-8 bg-primary text-primary-foreground hover:bg-primary/90" size="lg">
+              <Link href="/services">Our Services</Link>
+            </Button>
+          </div>
         </div>
       </section>
 
