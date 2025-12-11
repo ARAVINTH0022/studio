@@ -1,19 +1,15 @@
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import Image from 'next/image';
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
 import { ArrowRight, Code, Cpu, Cloud } from 'lucide-react';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import BlogPostCard from '@/components/blog-post-card';
 import { getPosts } from '@/lib/blog-data';
-
-const heroImage = PlaceHolderImages.find((img) => img.id === 'hero-background');
+import { Globe } from '@/components/ui/globe';
 
 export default async function Home() {
   const latestPosts = (await getPosts()).slice(0, 2);
@@ -38,35 +34,23 @@ export default async function Home() {
 
   return (
     <div className="flex flex-col">
-       <section className="relative flex h-[80vh] w-full items-center justify-center overflow-hidden">
-        {heroImage && (
-          <Image
-            src={heroImage.imageUrl}
-            alt={heroImage.description}
-            fill
-            className="object-cover opacity-20"
-            priority
-            data-ai-hint={heroImage.imageHint}
-          />
-        )}
-        <div 
-          className="relative z-10 flex flex-col items-center justify-center text-center text-foreground p-4"
-          style={{ transformStyle: 'preserve-3d', transform: 'perspective(1000px)' }}
-        >
-          <div
-            className="rounded-lg border bg-background/50 p-8 shadow-2xl backdrop-blur-sm"
-            style={{ transform: 'rotateY(-10deg) rotateX(10deg)' }}
-          >
-            <h1 className="text-4xl font-bold md:text-6xl text-primary" style={{ textShadow: '0 0 15px hsl(var(--primary))' }}>
-              Innovating for a Digital Future
-            </h1>
-            <p className="mt-4 max-w-2xl text-lg md:text-xl text-foreground/80">
-              Ashan Tech Labs pioneers transformative technology solutions, blending creativity with cutting-edge engineering to shape tomorrow's digital landscape.
-            </p>
-            <Button asChild className="mt-8 bg-primary text-primary-foreground hover:bg-primary/90" size="lg">
-              <Link href="/services">Our Services</Link>
-            </Button>
+       <section className="relative flex min-h-[90vh] w-full flex-col items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 z-0 bg-grid-pattern opacity-20 [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"></div>
+        <div className="relative z-10 flex flex-col items-center justify-center text-center p-4">
+          <div className="relative mb-8 h-80 w-80 md:h-96 md:w-96">
+            <div className="absolute inset-0 z-0 animate-pulse-slow rounded-full bg-primary/20 blur-3xl"></div>
+            <Globe />
           </div>
+
+          <h1 className="text-4xl font-bold leading-tight md:text-6xl text-foreground" style={{ textShadow: '0 0 20px hsl(var(--primary)), 0 0 30px hsl(var(--primary))' }}>
+            Unleashing Innovation
+          </h1>
+          <p className="mt-4 max-w-2xl text-lg md:text-xl text-muted-foreground">
+            Crafting the digital solutions of tomorrow, today.
+          </p>
+          <Button asChild className="mt-8" size="lg">
+            <Link href="/services">Our Services</Link>
+          </Button>
         </div>
       </section>
 
