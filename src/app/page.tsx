@@ -55,7 +55,7 @@ export default async function Home() {
             Innovating for a Digital Future
           </h1>
           <p className="mt-4 max-w-2xl text-lg md:text-xl">
-            Ashan Tech Hub pioneers transformative technology solutions, blending creativity with cutting-edge engineering to shape tomorrow's digital landscape.
+            Ashan Tech Labs pioneers transformative technology solutions, blending creativity with cutting-edge engineering to shape tomorrow's digital landscape.
           </p>
           <Button asChild className="mt-8 bg-accent text-accent-foreground hover:bg-accent/90" size="lg">
             <Link href="/services">Our Services</Link>
@@ -116,10 +116,10 @@ export default async function Home() {
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-4xl text-center">
             <h2 className="text-3xl font-bold md:text-4xl">
-              About Ashan Tech Hub
+              About Ashan Tech Labs
             </h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              Founded on the principles of innovation and excellence, Ashan Tech Hub is dedicated to solving complex challenges with elegant technological solutions. Our team of experts is passionate about pushing the boundaries of what's possible.
+              Founded on the principles of innovation and excellence, Ashan Tech Labs is dedicated to solving complex challenges with elegant technological solutions. Our team of experts is passionate about pushing the boundaries of what's possible.
             </p>
             <Button asChild className="mt-8" size="lg">
               <Link href="/about">Learn More</Link>

@@ -46,7 +46,7 @@ export default function AboutPage() {
     <div className="container mx-auto px-4 py-16">
       <section className="text-center">
         <h1 className="text-4xl font-bold tracking-tight lg:text-5xl">
-          About Ashan Tech Hub
+          About Ashan Tech Labs
         </h1>
         <p className="mx-auto mt-4 max-w-3xl text-lg text-muted-foreground">
           We are a team of passionate innovators, engineers, and visionaries dedicated to harnessing the power of technology to build a better future.

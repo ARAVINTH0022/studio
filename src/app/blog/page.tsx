@@ -12,7 +12,7 @@ export default async function BlogPage() {
       <div className="flex flex-col items-start justify-between gap-4 border-b pb-6 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-4xl font-bold tracking-tight lg:text-5xl">
-            The Ashan Tech Blog
+            The Ashan Tech Labs Blog
           </h1>
           <p className="mt-2 text-lg text-muted-foreground">
             Insights, tutorials, and thoughts on technology and innovation.

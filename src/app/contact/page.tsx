@@ -55,7 +55,7 @@ export default function ContactPage() {
   const contactDetails = [
     { icon: <MapPin className="size-5 text-primary" />, text: '123 Innovation Drive, Tech City, 12345' },
     { icon: <Phone className="size-5 text-primary" />, text: '(555) 123-4567' },
-    { icon: <Mail className="size-5 text-primary" />, text: 'contact@ashantech.hub' },
+    { icon: <Mail className="size-5 text-primary" />, text: 'contact@ashantech.labs' },
   ];
 
   return (
