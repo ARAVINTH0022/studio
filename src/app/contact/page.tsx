@@ -1,9 +1,11 @@
 'use client';
 
+import 'react-phone-number-input/style.css';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { useState } from 'react';
+import PhoneInput from 'react-phone-number-input';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -22,6 +24,7 @@ import { LoaderCircle, Mail, MapPin, Phone } from 'lucide-react';
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
   email: z.string().email({ message: 'Please enter a valid email address.' }),
+  phone: z.string().min(10, { message: 'Please enter a valid phone number.' }),
   message: z.string().min(10, { message: 'Message must be at least 10 characters.' }),
 });
 
@@ -34,6 +37,7 @@ export default function ContactPage() {
     defaultValues: {
       name: '',
       email: '',
+      phone: '',
       message: '',
     },
   });
@@ -53,9 +57,9 @@ export default function ContactPage() {
   }
 
   const contactDetails = [
-    { icon: <MapPin className="size-5 text-primary" />, text: '123 Innovation Drive, Tech City, 12345' },
-    { icon: <Phone className="size-5 text-primary" />, text: '(555) 123-4567' },
-    { icon: <Mail className="size-5 text-primary" />, text: 'contact@ashantech.labs' },
+    { icon: <MapPin className="size-5 text-primary" />, text: 'No 226,F3,5th cross Sadasivam Nagar, Madipakkam' },
+    { icon: <Phone className="size-5 text-primary" />, text: '+91 8754932023' },
+    { icon: <Mail className="size-5 text-primary" />, text: 'aravinthmurugan@ashantech.labs' },
   ];
 
   return (
@@ -109,6 +113,24 @@ export default function ContactPage() {
                     <FormLabel>Email Address</FormLabel>
                     <FormControl>
                       <Input placeholder="your.email@example.com" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+               <FormField
+                control={form.control}
+                name="phone"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Phone Number</FormLabel>
+                    <FormControl>
+                      <PhoneInput
+                        international
+                        defaultCountry="IN"
+                        placeholder="Enter phone number"
+                        {...field}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
