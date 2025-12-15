@@ -57,7 +57,7 @@ export default function ContactPage() {
   }
 
   const contactDetails = [
-    { icon: <MapPin className="size-5 text-primary" />, text: 'No 226,F3,5th cross Sadasivam Nagar, Madipakkam' },
+    { icon: <MapPin className="size-5 text-primary" />, text: 'No 226,F3,5th cross Sadasivam Nagar, Madipakkam, 610006' },
     { icon: <Phone className="size-5 text-primary" />, text: '+91 8754932023' },
     { icon: <Mail className="size-5 text-primary" />, text: 'aravinthmurugan@ashantech.labs' },
   ];
