@@ -46,7 +46,7 @@ export default async function Home() {
             Unleashing Innovation
           </h1>
           <p className="mt-4 max-w-2xl text-lg md:text-xl text-muted-foreground">
-            Crafting the digital solutions of tomorrow, today.
+            Crafting tomorrow's digital solutions, today.
           </p>
           <Button asChild className="mt-8" size="lg">
             <Link href="/services">Our Services</Link>
