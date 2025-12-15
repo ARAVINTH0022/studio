@@ -31,6 +31,12 @@
       "imageHint": "server room"
     },
     {
+      "id": "blog-post-5",
+      "description": "A developer sketching a UI on a whiteboard",
+      "imageUrl": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkZXZlbG9wZXIlMjBza2V0Y2hpbmd8ZW58MHx8fHwxNzY1NDY1NDY4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "developer sketching"
+    },
+    {
       "id": "team-member-1",
       "description": "Professional headshot of a smiling woman",
       "imageUrl": "https://images.unsplash.com/photo-1610631066894-62452ccb927c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwcm9mZXNzaW9uYWwlMjB3b21hbnxlbnwwfHx8fDE3NjUzOTI4MDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
@@ -50,9 +56,9 @@
     },
     {
       "id": "about-us-mission",
-      "description": "A team collaborating around a whiteboard with complex diagrams",
-      "imageUrl": "https://images.unsplash.com/photo-1492366254240-43affaefc3e3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0ZWFtJTIwY29sbGFib3JhdGlvbnxlbnwwfHx8fDE3NjU0MjMzNjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "team collaboration"
+      "description": "Two people high-fiving over a successful project on a laptop screen with code.",
+      "imageUrl": "https://images.unsplash.com/photo-1600880292203-94269e006253?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzdWNjZXNzZnVsJTIwcHJvamVjdHxlbnwwfHx8fDE3NjU0NjU0Njl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "successful project"
     }
   ]
 }
