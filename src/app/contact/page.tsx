@@ -128,7 +128,6 @@ export default function ContactPage() {
                       <PhoneInput
                         international
                         withCountryCallingCode
-                        displayInitialValueAsLocalNumber
                         defaultCountry="IN"
                         placeholder="Enter phone number"
                         {...field}
