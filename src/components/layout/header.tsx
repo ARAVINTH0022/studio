@@ -9,6 +9,7 @@ import { Logo } from '@/components/logo';
 import { NAV_LINKS } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 export function Header() {
   const pathname = usePathname();
@@ -35,12 +36,14 @@ export function Header() {
         </nav>
         
         <div className="hidden items-center gap-4 md:flex">
+          <ThemeToggle />
           <Button asChild>
             <Link href="/contact">Contact Us</Link>
           </Button>
         </div>
 
-        <div className="md:hidden">
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">

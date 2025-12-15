@@ -42,7 +42,7 @@ export default async function Home() {
             <Globe />
           </div>
 
-          <h1 className="text-4xl font-bold leading-tight md:text-6xl text-foreground" style={{ textShadow: '0 0 20px hsl(var(--primary)), 0 0 30px hsl(var(--primary))' }}>
+          <h1 className="text-4xl font-bold leading-tight md:text-6xl text-foreground globe-shadow">
             Unleashing Innovation
           </h1>
           <p className="mt-4 max-w-2xl text-lg md:text-xl text-muted-foreground">
