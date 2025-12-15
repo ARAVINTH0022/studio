@@ -56,9 +56,9 @@
     },
     {
       "id": "about-us-mission",
-      "description": "Two people high-fiving over a successful project on a laptop screen with code.",
-      "imageUrl": "https://images.unsplash.com/photo-1600880292203-94269e006253?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzdWNjZXNzZnVsJTIwcHJvamVjdHxlbnwwfHx8fDE3NjU0NjU0Njl8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "successful project"
+      "description": "A futuristic city skyline with drones and advanced technology being used by people.",
+      "imageUrl": "https://images.unsplash.com/photo-1553675559-5046b59a5ca5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxmdXR1cmlzdGljJTIwY2l0eXxlbnwwfHx8fDE3NjU3MTgxNDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "futuristic city"
     }
   ]
 }
