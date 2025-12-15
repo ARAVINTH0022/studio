@@ -126,7 +126,6 @@ export default function ContactPage() {
                     <FormLabel>Phone Number</FormLabel>
                     <FormControl>
                       <PhoneInput
-                        international
                         withCountryCallingCode
                         defaultCountry="IN"
                         placeholder="Enter phone number"
