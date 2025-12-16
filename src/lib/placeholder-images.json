@@ -59,6 +59,24 @@
       "description": "A futuristic city with advanced technology and a sense of progress, representing our mission.",
       "imageUrl": "https://images.unsplash.com/photo-1553675559-5046b59a5ca5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxmdXR1cmlzdGljJTIwY2l0eXxlbnwwfHx8fDE3NjU3MTgxNDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "futuristic city"
+    },
+    {
+      "id": "portfolio-project-1",
+      "description": "Screenshot of a modern e-commerce platform dashboard.",
+      "imageUrl": "https://images.unsplash.com/photo-1542292558-c59f6964ccbb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxlY29tbWVyY2UlMjBwbGF0Zm9ybXxlbnwwfHx8fDE3NjU4NzkwMDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ecommerce platform"
+    },
+    {
+      "id": "portfolio-project-2",
+      "description": "A complex data analytics dashboard with various charts and graphs.",
+      "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxhbmFseXRpY3MlMjBkYXNoYm9hcmR8ZW58MHx8fHwxNzY1Nzg0OTQ0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "analytics dashboard"
+    },
+    {
+      "id": "portfolio-project-3",
+      "description": "A sleek mobile banking application interface shown on a smartphone.",
+      "imageUrl": "https://images.unsplash.com/photo-1681826292838-c37fbd22263a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtb2JpbGUlMjBiYW5raW5nfGVufDB8fHx8MTc2NTg3OTAwN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mobile banking"
     }
   ]
 }

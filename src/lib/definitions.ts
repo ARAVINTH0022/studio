@@ -22,3 +22,11 @@ export type TeamMember = {
   role: string;
   image: string;
 };
+
+export type Project = {
+  title: string;
+  description: string;
+  image: string;
+  tags: string[];
+  url: string;
+};
