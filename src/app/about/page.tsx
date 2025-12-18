@@ -19,9 +19,9 @@ const teamMemberImages = {
 
 export default function AboutPage() {
   const team: TeamMember[] = [
-    { name: 'Dr. Aris Thorne', role: 'Founder & CEO', image: 'team-member-1' },
-    { name: 'Lena Petrova', role: 'Lead AI Engineer', image: 'team-member-2' },
-    { name: 'Kenji Tanaka', role: 'Head of Product', image: 'team-member-3' },
+    { name: 'Anandkumar', role: 'Managing Director', image: 'team-member-1' },
+    { name: 'Mohan Raj', role: 'Executive Director', image: 'team-member-2' },
+    { name: 'Aravinth Murugan', role: 'Associate Director', image: 'team-member-3' },
   ];
 
   const values = [
