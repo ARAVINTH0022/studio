@@ -11,17 +11,12 @@ import type { TeamMember } from '@/lib/definitions';
 import { Rocket, Gem, Handshake } from 'lucide-react';
 
 const missionImage = PlaceHolderImages.find((img) => img.id === 'about-us-mission');
-const teamMemberImages = {
-  'team-member-1': PlaceHolderImages.find((img) => img.id === 'team-member-1'),
-  'team-member-2': PlaceHolderImages.find((img) => img.id === 'team-member-2'),
-  'team-member-3': PlaceHolderImages.find((img) => img.id === 'team-member-3'),
-};
 
 export default function AboutPage() {
-  const team: TeamMember[] = [
-    { name: 'Anandkumar', role: 'Managing Director', image: 'team-member-1' },
-    { name: 'Mohan Raj', role: 'Executive Director', image: 'team-member-2' },
-    { name: 'Aravinth Murugan', role: 'Associate Director', image: 'team-member-3' },
+  const team: Omit<TeamMember, 'image'>[] = [
+    { name: 'Anandkumar', role: 'Managing Director' },
+    { name: 'Mohan Raj', role: 'Executive Director' },
+    { name: 'Aravinth Murugan', role: 'Associate Director' },
   ];
 
   const values = [
@@ -95,28 +90,14 @@ export default function AboutPage() {
       <section className="mt-16">
         <h2 className="text-center text-3xl font-bold">Meet Our Team</h2>
         <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {team.map((member) => {
-            const memberImage = teamMemberImages[member.image as keyof typeof teamMemberImages];
-            return (
-              <Card key={member.name} className="overflow-hidden text-center">
-                {memberImage && (
-                  <div className="relative h-64 w-full">
-                    <Image
-                      src={memberImage.imageUrl}
-                      alt={member.name}
-                      fill
-                      className="object-cover"
-                      data-ai-hint={memberImage.imageHint}
-                    />
-                  </div>
-                )}
+          {team.map((member) => (
+              <Card key={member.name} className="text-center">
                 <CardHeader>
                   <CardTitle>{member.name}</CardTitle>
                   <CardDescription>{member.role}</CardDescription>
                 </CardHeader>
               </Card>
-            );
-          })}
+            ))}
         </div>
       </section>
     </div>

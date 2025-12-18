@@ -20,7 +20,7 @@ export type Service = {
 export type TeamMember = {
   name: string;
   role: string;
-  image: string;
+  image?: string;
 };
 
 export type Project = {
