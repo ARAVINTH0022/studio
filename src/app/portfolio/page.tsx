@@ -18,7 +18,6 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ArrowRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { Project } from '@/lib/definitions';
-import './portfolio.css';
 
 export default function PortfolioPage() {
   const [projects, setProjects] = useState<Project[]>([]);
@@ -27,7 +26,7 @@ export default function PortfolioPage() {
     async function fetchProjects() {
       const fetchedProjects = await getProjects();
       // Duplicate projects for a seamless loop
-      setProjects([...fetchedProjects, ...fetchedProjects]);
+      setProjects([...fetchedProjects, ...fetchedProjects, ...fetchedProjects, ...fetchedProjects]);
     }
     fetchProjects();
   }, []);
@@ -37,7 +36,7 @@ export default function PortfolioPage() {
   }
 
   return (
-    <div className="container mx-auto flex min-h-[80vh] flex-col items-center justify-center px-4 py-16">
+    <div className="container mx-auto flex min-h-[80vh] flex-col justify-center px-4 py-16">
       <section className="mb-16 text-center">
         <h1 className="text-4xl font-bold tracking-tight lg:text-5xl">
           Our Portfolio
@@ -47,15 +46,15 @@ export default function PortfolioPage() {
         </p>
       </section>
 
-      <div className="slider">
-        <div className="slide-track">
+      <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent_0%,_black_10%,_black_90%,transparent_100%)]">
+        <div className="flex w-max animate-scroll">
           {projects.map((project, index) => {
             const projectImage = PlaceHolderImages.find(
               (img) => img.id === project.image
             );
             return (
-              <div key={index} className="slide">
-                <Card className="flex h-full flex-col overflow-hidden bg-card/80 backdrop-blur-sm">
+              <div key={`${project.title}-${index}`} className="w-[380px] flex-shrink-0 px-4">
+                <Card className="flex h-full flex-col overflow-hidden">
                   {projectImage && (
                     <div className="relative h-56 w-full">
                       <Image
