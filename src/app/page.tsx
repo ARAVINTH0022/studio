@@ -126,13 +126,6 @@ export default function Home() {
                 {/* Skeleton loader can be placed here */}
             </div>
             )}
-          <div className="mt-12 text-center">
-            <Button asChild variant="link" className="text-lg text-primary">
-              <Link href="/blog">
-                View All Posts <ArrowRight className="ml-2 size-5" />
-              </Link>
-            </Button>
-          </div>
         </div>
       </section>
 
