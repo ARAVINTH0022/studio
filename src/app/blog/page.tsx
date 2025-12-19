@@ -15,8 +15,7 @@ export default function BlogPage() {
   useEffect(() => {
     async function fetchPosts() {
       const allPosts = await getPosts();
-      // Duplicate for a seamless loop
-      setPosts([...allPosts, ...allPosts]);
+      setPosts(allPosts);
     }
     fetchPosts();
   }, []);
@@ -41,15 +40,11 @@ export default function BlogPage() {
       </div>
 
       {posts.length > 0 ? (
-         <div className="mt-12 relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent_0%,_black_10%,_black_90%,transparent_100%)]">
-            <div className="flex w-max animate-scroll">
-              {posts.map((post, index) => (
-                <div key={`${post.slug}-${index}`} className="w-[380px] flex-shrink-0 px-4">
-                   <BlogPostCard post={post} />
-                </div>
+         <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {posts.map((post) => (
+                <BlogPostCard key={post.slug} post={post} />
               ))}
-            </div>
-          </div>
+         </div>
       ) : (
         <div className="mt-16 text-center">
           <h2 className="text-2xl font-semibold">No posts yet</h2>

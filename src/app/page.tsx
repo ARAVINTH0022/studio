@@ -22,9 +22,7 @@ export default function Home() {
   useEffect(() => {
     async function fetchPosts() {
       const posts = await getPosts();
-      const latest = posts.slice(0, 4);
-      // Duplicate for a seamless loop
-      setLatestPosts([...latest, ...latest]);
+      setLatestPosts(posts.slice(0, 3));
     }
     fetchPosts();
   }, []);
@@ -81,11 +79,9 @@ export default function Home() {
           <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-muted-foreground">
             We provide a suite of services designed to elevate your digital presence and operational efficiency.
           </p>
-          <div className="mt-12 relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent_0%,_black_10%,_black_90%,transparent_100%)]">
-            <div className="flex w-max animate-scroll">
-              {[...services, ...services].map((service, index) => (
-                <div key={index} className="w-[350px] flex-shrink-0 px-4">
-                  <Card className="flex h-full flex-col text-center">
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              {services.map((service, index) => (
+                  <Card key={index} className="flex h-full flex-col text-center">
                     <CardHeader>
                       <div className="mx-auto mb-4 flex size-16 items-center justify-center rounded-full bg-primary/10">
                         {service.icon}
@@ -96,10 +92,8 @@ export default function Home() {
                       <p className="text-muted-foreground">{service.description}</p>
                     </CardContent>
                   </Card>
-                </div>
               ))}
             </div>
-          </div>
         </div>
       </section>
 
@@ -112,17 +106,13 @@ export default function Home() {
             Stay updated with the latest trends and insights in technology and innovation.
           </p>
            {latestPosts.length > 0 ? (
-            <div className="mt-12 relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent_0%,_black_10%,_black_90%,transparent_100%)]">
-                <div className="flex w-max animate-scroll">
-                {latestPosts.map((post, index) => (
-                    <div key={`${post.slug}-${index}`} className="w-[380px] flex-shrink-0 px-4">
-                    <BlogPostCard post={post} />
-                    </div>
+            <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                {latestPosts.map((post) => (
+                    <BlogPostCard key={post.slug} post={post} />
                 ))}
-                </div>
             </div>
             ) : (
-            <div className="mt-12 grid gap-8 md:grid-cols-2">
+            <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
                 {/* Skeleton loader can be placed here */}
             </div>
             )}

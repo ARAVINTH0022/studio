@@ -8,7 +8,6 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import type { Service } from '@/lib/definitions';
-import { useEffect, useState } from 'react';
 
 const allServices: Service[] = [
   {
@@ -59,12 +58,6 @@ const allServices: Service[] = [
 
 
 export default function ServicesPage() {
-    const [services, setServices] = useState<Service[]>([]);
-
-    useEffect(() => {
-        setServices([...allServices, ...allServices]);
-    }, []);
-
 
   return (
     <div className="container mx-auto px-4 py-16">
@@ -77,11 +70,9 @@ export default function ServicesPage() {
         </p>
       </section>
 
-      <div className="mt-12 relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent_0%,_black_10%,_black_90%,transparent_100%)]">
-            <div className="flex w-max animate-scroll">
-              {services.map((service, index) => (
-                <div key={`${service.title}-${index}`} className="w-[420px] flex-shrink-0 px-4">
-                  <Card className="flex h-full flex-col">
+      <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
+              {allServices.map((service, index) => (
+                  <Card key={`${service.title}-${index}`} className="flex h-full flex-col">
                     <CardHeader className="flex-row items-start gap-4">
                       <div className="flex size-12 items-center justify-center rounded-lg bg-primary/10">
                          <service.icon className="size-6 text-primary" />
@@ -102,10 +93,8 @@ export default function ServicesPage() {
                       </ul>
                     </CardContent>
                   </Card>
-                </div>
               ))}
-            </div>
-          </div>
+       </div>
     </div>
   );
 }

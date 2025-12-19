@@ -25,8 +25,7 @@ export default function PortfolioPage() {
   useEffect(() => {
     async function fetchProjects() {
       const fetchedProjects = await getProjects();
-      // Duplicate projects for a seamless loop
-      setProjects([...fetchedProjects, ...fetchedProjects, ...fetchedProjects, ...fetchedProjects]);
+      setProjects(fetchedProjects);
     }
     fetchProjects();
   }, []);
@@ -46,15 +45,13 @@ export default function PortfolioPage() {
         </p>
       </section>
 
-      <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent_0%,_black_10%,_black_90%,transparent_100%)]">
-        <div className="flex w-max animate-scroll">
-          {projects.map((project, index) => {
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project) => {
             const projectImage = PlaceHolderImages.find(
               (img) => img.id === project.image
             );
             return (
-              <div key={`${project.title}-${index}`} className="w-[380px] flex-shrink-0 px-4">
-                <Card className="flex h-full flex-col overflow-hidden">
+                <Card key={project.title} className="flex h-full flex-col overflow-hidden">
                   {projectImage && (
                     <div className="relative h-56 w-full">
                       <Image
@@ -87,11 +84,9 @@ export default function PortfolioPage() {
                     </Button>
                   </CardFooter>
                 </Card>
-              </div>
             );
           })}
         </div>
-      </div>
     </div>
   );
 }
