@@ -1,7 +1,6 @@
 
 'use client';
 
-import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import {
   Card,
@@ -15,6 +14,7 @@ import { getPosts } from '@/lib/blog-data';
 import { Globe } from '@/components/ui/globe';
 import { useEffect, useState } from 'react';
 import type { Post } from '@/lib/definitions';
+import { Button } from '@/components/ui/button';
 
 export default function Home() {
   const [latestPosts, setLatestPosts] = useState<Post[]>([]);
@@ -23,6 +23,7 @@ export default function Home() {
     async function fetchPosts() {
       const posts = await getPosts();
       const latest = posts.slice(0, 4);
+      // Duplicate for a seamless loop
       setLatestPosts([...latest, ...latest]);
     }
     fetchPosts();
@@ -68,9 +69,6 @@ export default function Home() {
             <p className="mt-4 max-w-2xl text-lg md:text-xl text-muted-foreground">
               Innovating for a Digital Future.
             </p>
-            <Button asChild className="mt-8" size="lg">
-              <Link href="/services">Our Services</Link>
-            </Button>
           </div>
         </div>
       </section>
