@@ -69,9 +69,6 @@ export default function Home() {
             <p className="mt-4 max-w-2xl text-lg md:text-xl text-muted-foreground">
               Innovating for a Digital Future.
             </p>
-             <Button asChild className="mt-8" size="lg">
-              <Link href="#services">Our Services</Link>
-            </Button>
           </div>
         </div>
       </section>
@@ -148,9 +145,6 @@ export default function Home() {
             <p className="mt-4 text-lg text-muted-foreground">
               Founded on the principles of innovation and excellence, Ashan Tech Labs is dedicated to solving complex challenges with elegant technological solutions. Our team of experts is passionate about pushing the boundaries of what's possible.
             </p>
-            <Button asChild className="mt-8" size="lg">
-              <Link href="/about">Learn More</Link>
-            </Button>
           </div>
         </div>
       </section>
