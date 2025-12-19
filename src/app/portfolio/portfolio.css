@@ -2,7 +2,8 @@
 .scene {
   width: 320px;
   height: 480px;
-  perspective: 1000px;
+  perspective: 1200px;
+  margin-top: 2rem;
 }
 
 .carousel {
@@ -10,13 +11,15 @@
   height: 100%;
   position: relative;
   transform-style: preserve-3d;
-  transition: transform 1s;
+  transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 .carousel__cell {
   position: absolute;
   width: 300px;
   height: 450px;
+  left: 10px;
+  top: 10px;
   background-color: transparent;
   color: white;
   text-align: center;
