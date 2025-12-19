@@ -22,34 +22,23 @@ import './portfolio.css';
 
 export default function PortfolioPage() {
   const [projects, setProjects] = useState<Project[]>([]);
-  const [activeProject, setActiveProject] = useState(0);
 
   useEffect(() => {
     async function fetchProjects() {
       const fetchedProjects = await getProjects();
-      setProjects(fetchedProjects);
+      // Duplicate projects for a seamless loop
+      setProjects([...fetchedProjects, ...fetchedProjects]);
     }
     fetchProjects();
   }, []);
 
-  useEffect(() => {
-    if (projects.length === 0) return;
-    const interval = setInterval(() => {
-      setActiveProject((current) => (current + 1) % projects.length);
-    }, 4000); // Change slide every 4 seconds
-    return () => clearInterval(interval);
-  }, [projects.length]);
-  
-  if(projects.length === 0) {
+  if (projects.length === 0) {
     return null;
   }
 
-  const angle = 360 / projects.length;
-  const tz = 300; // Translation Z for positioning the cards in a circle
-
   return (
     <div className="container mx-auto flex min-h-[80vh] flex-col items-center justify-center px-4 py-16">
-      <section className="text-center mb-16">
+      <section className="mb-16 text-center">
         <h1 className="text-4xl font-bold tracking-tight lg:text-5xl">
           Our Portfolio
         </h1>
@@ -58,25 +47,16 @@ export default function PortfolioPage() {
         </p>
       </section>
 
-      <div className="scene">
-        <div
-          className="carousel"
-          style={{
-            transform: `rotateY(-${activeProject * angle}deg)`,
-          }}
-        >
+      <div className="slider">
+        <div className="slide-track">
           {projects.map((project, index) => {
             const projectImage = PlaceHolderImages.find(
               (img) => img.id === project.image
             );
             return (
-              <div
-                key={project.title}
-                className="carousel__cell"
-                style={{ transform: `rotateY(${index * angle}deg) translateZ(${tz}px)` }}
-              >
+              <div key={index} className="slide">
                 <Card className="flex h-full flex-col overflow-hidden bg-card/80 backdrop-blur-sm">
-                   {projectImage && (
+                  {projectImage && (
                     <div className="relative h-56 w-full">
                       <Image
                         src={projectImage.imageUrl}
