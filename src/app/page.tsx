@@ -22,7 +22,8 @@ export default function Home() {
   useEffect(() => {
     async function fetchPosts() {
       const posts = await getPosts();
-      setLatestPosts(posts.slice(0, 2));
+      const latest = posts.slice(0, 4);
+      setLatestPosts([...latest, ...latest]);
     }
     fetchPosts();
   }, []);
@@ -61,7 +62,7 @@ export default function Home() {
           </div>
 
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-            <h1 className="text-4xl font-bold leading-tight md:text-5xl text-foreground globe-shadow">
+            <h1 className="text-4xl font-bold leading-tight md:text-5xl lg:text-4xl text-foreground globe-shadow">
               Unleashing Innovation
             </h1>
             <p className="mt-4 max-w-2xl text-lg md:text-xl text-muted-foreground">
@@ -112,11 +113,21 @@ export default function Home() {
           <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-muted-foreground">
             Stay updated with the latest trends and insights in technology and innovation.
           </p>
-          <div className="mt-12 grid gap-8 md:grid-cols-2">
-            {latestPosts.map((post) => (
-              <BlogPostCard key={post.slug} post={post} />
-            ))}
-          </div>
+           {latestPosts.length > 0 ? (
+            <div className="mt-12 relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent_0%,_black_10%,_black_90%,transparent_100%)]">
+                <div className="flex w-max animate-scroll">
+                {latestPosts.map((post, index) => (
+                    <div key={`${post.slug}-${index}`} className="w-[380px] flex-shrink-0 px-4">
+                    <BlogPostCard post={post} />
+                    </div>
+                ))}
+                </div>
+            </div>
+            ) : (
+            <div className="mt-12 grid gap-8 md:grid-cols-2">
+                {/* Skeleton loader can be placed here */}
+            </div>
+            )}
           <div className="mt-12 text-center">
             <Button asChild variant="link" className="text-lg text-primary">
               <Link href="/blog">
