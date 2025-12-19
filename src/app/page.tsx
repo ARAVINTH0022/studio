@@ -34,23 +34,25 @@ export default async function Home() {
 
   return (
     <div className="flex flex-col">
-       <section className="relative flex min-h-[90vh] w-full flex-col items-center justify-center overflow-hidden">
+       <section className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0 bg-grid-pattern opacity-20 [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"></div>
         <div className="relative z-10 flex flex-col items-center justify-center text-center p-4">
-          <div className="relative mb-8 h-80 w-80 md:h-96 md:w-96">
+          <div className="relative mb-8 h-[400px] w-[400px] md:h-[600px] md:w-[600px]">
             <div className="absolute inset-0 z-0 animate-pulse-slow rounded-full bg-primary/20 blur-3xl"></div>
             <Globe />
           </div>
 
-          <h1 className="text-4xl font-bold leading-tight md:text-6xl text-foreground globe-shadow">
-            Unleashing Innovation
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg md:text-xl text-muted-foreground">
-            Innovating for a Digital Future.
-          </p>
-          <Button asChild className="mt-8" size="lg">
-            <Link href="/services">Our Services</Link>
-          </Button>
+          <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+            <h1 className="text-4xl font-bold leading-tight md:text-6xl text-foreground globe-shadow">
+              Unleashing Innovation
+            </h1>
+            <p className="mt-4 max-w-2xl text-lg md:text-xl text-muted-foreground">
+              Innovating for a Digital Future.
+            </p>
+            <Button asChild className="mt-8" size="lg">
+              <Link href="/services">Our Services</Link>
+            </Button>
+          </div>
         </div>
       </section>
 
