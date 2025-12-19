@@ -25,16 +25,17 @@
   border-radius: var(--radius);
 }
 
-.carousel__cell:nth-child(1) { transform: rotateY(  0deg) translateZ(320px); }
-.carousel__cell:nth-child(2) { transform: rotateY(120deg) translateZ(320px); }
-.carousel__cell:nth-child(3) { transform: rotateY(240deg) translateZ(320px); }
+.carousel__cell:nth-child(1) { transform: rotateY(  0deg) translateZ(386px); }
+.carousel__cell:nth-child(2) { transform: rotateY( 90deg) translateZ(386px); }
+.carousel__cell:nth-child(3) { transform: rotateY(180deg) translateZ(386px); }
+.carousel__cell:nth-child(4) { transform: rotateY(270deg) translateZ(386px); }
 
 
 @keyframes rotate {
   from {
-    transform: translateZ(-320px) rotateY(0deg);
+    transform: translateZ(-386px) rotateY(0deg);
   }
   to {
-    transform: translateZ(-320px) rotateY(360deg);
+    transform: translateZ(-386px) rotateY(360deg);
   }
 }

@@ -9,7 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { ArrowRight, Code, Cpu, Cloud } from 'lucide-react';
+import { ArrowRight, Code, Cpu, Cloud, PenTool } from 'lucide-react';
 import BlogPostCard from '@/components/blog-post-card';
 import { getPosts } from '@/lib/blog-data';
 import { Globe } from '@/components/ui/globe';
@@ -43,6 +43,11 @@ export default function Home() {
       icon: <Cloud className="size-8 text-primary" />,
       title: 'Cloud Services',
       description: 'Providing scalable and secure cloud infrastructure to power your applications and services.',
+    },
+    {
+      icon: <PenTool className="size-8 text-primary" />,
+      title: 'UI/UX Design',
+      description: 'Creating intuitive and beautiful digital products that your users will love, centered on user experience.',
     },
   ];
 
