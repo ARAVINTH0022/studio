@@ -6,7 +6,7 @@ export function Logo({ className }: { className?: string }) {
     <Link
       href="/"
       className={cn(
-        'flex flex-col items-center gap-2 font-headline',
+        'flex flex-col items-center font-headline text-foreground/90 transition-colors hover:text-foreground',
         className
       )}
     >
@@ -31,8 +31,7 @@ export function Logo({ className }: { className?: string }) {
           fill="hsl(var(--primary))" 
         />
       </svg>
-
-      <span className="text-sm font-semibold">Ashan Tech Labs</span>
+      <span className="mt-1 text-sm font-semibold">Ashan Tech Labs</span>
     </Link>
   );
 }
