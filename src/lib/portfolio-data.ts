@@ -25,6 +25,22 @@ const projects: Project[] = [
     tags: ['Mobile Development', 'FinTech', 'Security', 'React Native'],
     url: '#',
   },
+  {
+    title: 'Project Delta: Cloud-Native Platform',
+    description:
+      'A robust, cloud-native microservices platform for a large enterprise, enabling high availability and independent service deployment.',
+    image: 'portfolio-project-4',
+    tags: ['Cloud & DevOps', 'Microservices', 'Kubernetes', 'GCP'],
+    url: '#',
+  },
+  {
+    title: 'Project Epsilon: VR Training Simulation',
+    description:
+      'An immersive VR simulation for training industrial manufacturing processes, improving safety and reducing training costs.',
+    image: 'portfolio-project-5',
+    tags: ['VR/AR', 'Unity', '3D Modeling', 'Simulations'],
+    url: '#',
+  }
 ];
 
 export async function getProjects(): Promise<Project[]> {

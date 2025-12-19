@@ -77,6 +77,18 @@
       "description": "A sleek mobile banking application interface shown on a smartphone.",
       "imageUrl": "https://images.unsplash.com/photo-1681826292838-c37fbd22263a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtb2JpbGUlMjBiYW5raW5nfGVufDB8fHx8MTc2NTg3OTAwN3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "mobile banking"
+    },
+    {
+      "id": "portfolio-project-4",
+      "description": "Diagram of interconnected cloud services and microservice architecture.",
+      "imageUrl": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjbG91ZCUyMGluZnJhc3RydWN0dXJlfGVufDB8fHx8MTc2NTg3OTAwN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cloud infrastructure"
+    },
+    {
+      "id": "portfolio-project-5",
+      "description": "Person wearing a VR headset interacting with a virtual industrial environment.",
+      "imageUrl": "https://images.unsplash.com/photo-1593508512255-86ab42a8e620?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx2aXJ0dWFsJTIwcmVhbGl0eXxlbnwwfHx8fDE3NjU4NzkwMDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "virtual reality"
     }
   ]
 }
