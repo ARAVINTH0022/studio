@@ -69,6 +69,9 @@ export default function Home() {
             <p className="mt-4 max-w-2xl text-lg md:text-xl text-muted-foreground">
               Innovating for a Digital Future.
             </p>
+             <Button asChild className="mt-8" size="lg">
+              <Link href="#services">Our Services</Link>
+            </Button>
           </div>
         </div>
       </section>
