@@ -1,3 +1,6 @@
+
+'use client';
+
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import {
@@ -10,9 +13,20 @@ import { ArrowRight, Code, Cpu, Cloud } from 'lucide-react';
 import BlogPostCard from '@/components/blog-post-card';
 import { getPosts } from '@/lib/blog-data';
 import { Globe } from '@/components/ui/globe';
+import { useEffect, useState } from 'react';
+import type { Post } from '@/lib/definitions';
+import './3d-carousel.css';
 
-export default async function Home() {
-  const latestPosts = (await getPosts()).slice(0, 2);
+export default function Home() {
+  const [latestPosts, setLatestPosts] = useState<Post[]>([]);
+
+  useEffect(() => {
+    async function fetchPosts() {
+      const posts = await getPosts();
+      setLatestPosts(posts.slice(0, 2));
+    }
+    fetchPosts();
+  }, []);
 
   const services = [
     {
@@ -64,20 +78,24 @@ export default async function Home() {
           <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-muted-foreground">
             We provide a suite of services designed to elevate your digital presence and operational efficiency.
           </p>
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
-            {services.map((service, index) => (
-              <Card key={index} className="flex flex-col text-center">
-                <CardHeader>
-                  <div className="mx-auto mb-4 flex size-16 items-center justify-center rounded-full bg-primary/10">
-                    {service.icon}
-                  </div>
-                  <CardTitle>{service.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">{service.description}</p>
-                </CardContent>
-              </Card>
-            ))}
+          <div className="scene mt-20">
+            <div className="carousel">
+              {services.map((service, index) => (
+                <div key={index} className="carousel__cell">
+                  <Card className="flex h-full w-full flex-col text-center">
+                    <CardHeader>
+                      <div className="mx-auto mb-4 flex size-16 items-center justify-center rounded-full bg-primary/10">
+                        {service.icon}
+                      </div>
+                      <CardTitle>{service.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-muted-foreground">{service.description}</p>
+                    </CardContent>
+                  </Card>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
