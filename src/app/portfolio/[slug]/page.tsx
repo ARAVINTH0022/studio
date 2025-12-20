@@ -1,3 +1,4 @@
+
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -64,8 +65,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
       <div className="mt-12 border-t pt-8">
         <Button asChild>
-            {/* The project URL can be an external link in a real scenario */}
-            <Link href={project.url} target="_blank" rel="noopener noreferrer">
+            <Link href={`/portfolio/${project.url.split('/').pop()}`} target="_blank" rel="noopener noreferrer">
                 <ExternalLink className="mr-2 size-4" />
                 Visit Project
             </Link>
