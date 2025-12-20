@@ -55,7 +55,7 @@ export default function Home() {
       <section className="relative flex w-full flex-col items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0 bg-grid-pattern opacity-20 [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"></div>
         <div className="relative z-10 flex h-[500px] w-full flex-col items-center justify-center p-4 text-center md:h-[600px]">
-          <div className="absolute inset-0 flex items-center justify-center">
+           <div className="absolute inset-0 flex items-center justify-center">
             <div className="relative h-[120%] w-[120%] max-w-6xl">
               <Globe />
             </div>
@@ -129,7 +129,7 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-4xl text-center">
             <h2 className="text-3xl font-bold md:text-4xl">
-              About Ashan Tech Labs
+              Ashan Tech Labs
             </h2>
             <p className="mt-4 text-lg text-muted-foreground">
               Founded on the principles of innovation and excellence, Ashan Tech Labs is dedicated to solving complex challenges with elegant technological solutions. Our team of experts is passionate about pushing the boundaries of what's possible.
