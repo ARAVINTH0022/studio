@@ -7,7 +7,7 @@ const projects: Project[] = [
       'A scalable and feature-rich e-commerce platform built with Next.js and integrated with a headless CMS for dynamic content management.',
     image: 'portfolio-project-1',
     tags: ['Web Development', 'Next.js', 'E-commerce', 'React'],
-    url: '#',
+    url: '/portfolio/project-alpha',
   },
   {
     title: 'Project Beta: AI-Powered Analytics',
@@ -15,7 +15,7 @@ const projects: Project[] = [
       'An advanced analytics dashboard that uses machine learning to provide real-time insights and predictive analysis for business intelligence.',
     image: 'portfolio-project-2',
     tags: ['AI Solutions', 'Data Science', 'Machine Learning', 'React'],
-    url: '#',
+    url: '/portfolio/project-beta',
   },
   {
     title: 'Project Gamma: Mobile Banking App',
@@ -23,7 +23,7 @@ const projects: Project[] = [
       'A secure and intuitive mobile banking application for iOS and Android, offering seamless transactions and personal finance management.',
     image: 'portfolio-project-3',
     tags: ['Mobile Development', 'FinTech', 'Security', 'React Native'],
-    url: '#',
+    url: '/portfolio/project-gamma',
   },
   {
     title: 'Project Delta: Cloud-Native Platform',
@@ -31,7 +31,7 @@ const projects: Project[] = [
       'A robust, cloud-native microservices platform for a large enterprise, enabling high availability and independent service deployment.',
     image: 'portfolio-project-4',
     tags: ['Cloud & DevOps', 'Microservices', 'Kubernetes', 'GCP'],
-    url: '#',
+    url: '/portfolio/project-delta',
   },
 ];
 

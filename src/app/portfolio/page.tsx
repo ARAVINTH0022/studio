@@ -79,7 +79,7 @@ export default function PortfolioPage() {
                       </div>
                     </CardContent>
                     <CardFooter>
-                      <Button asChild variant="link" className="p-0 text-primary">
+                      <Button asChild>
                         <Link href={project.url}>
                           View Project <ArrowRight className="ml-2 size-4" />
                         </Link>
