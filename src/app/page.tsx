@@ -54,17 +54,17 @@ export default function Home() {
     <div className="flex flex-col">
        <section className="relative flex w-full flex-col items-center justify-center overflow-hidden py-24 md:py-32">
         <div className="absolute inset-0 z-0 bg-grid-pattern opacity-20 [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"></div>
-        <div className="relative z-10 flex flex-col items-center justify-center text-center p-4">
+        <div className="relative z-10 flex flex-col items-center justify-center p-4 text-center">
           <div className="relative mb-8 h-[300px] w-[300px] md:h-[400px] md:w-[400px]">
             <div className="absolute inset-0 z-0 animate-pulse-slow rounded-full bg-primary/20 blur-3xl"></div>
             <Globe />
           </div>
 
-          <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-            <h1 className="text-4xl font-bold leading-tight md:text-5xl lg:text-4xl text-foreground globe-shadow">
+          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center">
+            <h1 className="text-4xl font-bold leading-tight text-foreground globe-shadow md:text-5xl lg:text-4xl">
               Unleashing Innovation
             </h1>
-            <p className="mt-4 max-w-2xl text-lg md:text-xl text-muted-foreground">
+            <p className="mt-4 max-w-2xl text-lg text-muted-foreground md:text-xl">
               Innovating for a Digital Future.
             </p>
           </div>
