@@ -10,16 +10,16 @@ export function Globe() {
         }
         .globe {
           position: relative;
-          width: 100%;
-          height: 100%;
+          width: 80%;
+          height: 80%;
           border-radius: 50%;
           transform-style: preserve-3d;
-          background-color: hsla(var(--primary), 0.1);
-          box-shadow: inset 0 0 25px hsl(var(--primary)),
-            inset 10px 0 30px hsl(var(--primary) / 0.8),
-            inset -10px 0 30px #0ff, inset 10px 0 150px hsl(var(--primary) / 0.7),
+          background-color: hsla(196, 90%, 52%, 0.1);
+          box-shadow: inset 0 0 25px hsl(196, 90%, 52%),
+            inset 10px 0 30px hsl(196, 90%, 52%, 0.8),
+            inset -10px 0 30px #0ff, inset 10px 0 150px hsl(196, 90%, 52%, 0.7),
             inset -10px 0 150px #0ff,
-            0 0 25px hsla(var(--primary), 0.8), -5px 0 30px hsl(var(--primary)),
+            0 0 25px hsla(196, 90%, 52%, 0.8), -5px 0 30px hsl(196, 90%, 52%),
             5px 0 30px #0ff;
         }
 
@@ -37,7 +37,7 @@ export function Globe() {
           position: absolute;
           border-radius: 50%;
           box-sizing: border-box;
-          border: 1px solid hsla(var(--primary), 0.5);
+          border: 1px solid hsla(196, 90%, 52%, 0.5);
         }
 
         .globe:before {
