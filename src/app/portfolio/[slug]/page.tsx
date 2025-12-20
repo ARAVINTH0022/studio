@@ -63,14 +63,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <p>{project.description}</p>
       </div>
 
-      <div className="mt-12 border-t pt-8">
-        <Button asChild>
-            <Link href={`/portfolio/${project.url.split('/').pop()}`} target="_blank" rel="noopener noreferrer">
-                <ExternalLink className="mr-2 size-4" />
-                Visit Project
-            </Link>
-        </Button>
-      </div>
+      {project.externalUrl && (
+        <div className="mt-12 border-t pt-8">
+          <Button asChild>
+              <Link href={project.externalUrl} target="_blank" rel="noopener noreferrer">
+                  <ExternalLink className="mr-2 size-4" />
+                  Visit Project
+              </Link>
+          </Button>
+        </div>
+      )}
     </article>
   );
 }

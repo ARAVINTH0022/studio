@@ -8,6 +8,7 @@ const projects: Project[] = [
     image: 'portfolio-project-1',
     tags: ['Web Development', 'Next.js', 'E-commerce', 'React'],
     url: '/portfolio/project-alpha',
+    externalUrl: 'https://example.com',
   },
   {
     title: 'Project Beta: AI-Powered Analytics',
@@ -16,6 +17,7 @@ const projects: Project[] = [
     image: 'portfolio-project-2',
     tags: ['AI Solutions', 'Data Science', 'Machine Learning', 'React'],
     url: '/portfolio/project-beta',
+    externalUrl: 'https://example.com',
   },
   {
     title: 'Project Gamma: Mobile Banking App',
@@ -24,6 +26,7 @@ const projects: Project[] = [
     image: 'portfolio-project-3',
     tags: ['Mobile Development', 'FinTech', 'Security', 'React Native'],
     url: '/portfolio/project-gamma',
+    externalUrl: 'https://example.com',
   },
   {
     title: 'Project Delta: Cloud-Native Platform',
@@ -32,6 +35,7 @@ const projects: Project[] = [
     image: 'portfolio-project-4',
     tags: ['Cloud & DevOps', 'Microservices', 'Kubernetes', 'GCP'],
     url: '/portfolio/project-delta',
+    externalUrl: 'https://example.com',
   },
 ];
 
