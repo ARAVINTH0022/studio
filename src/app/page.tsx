@@ -52,7 +52,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-col">
-       <section className="relative flex w-full flex-col items-center justify-center overflow-hidden py-24 md:py-32">
+       <section className="relative flex w-full flex-col items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0 bg-grid-pattern opacity-20 [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"></div>
         <div className="relative z-10 flex flex-col items-center justify-center p-4 text-center">
           <div className="relative mb-8 h-[300px] w-[300px] md:h-[400px] md:w-[400px]">
