@@ -43,3 +43,8 @@ export async function getProjects(): Promise<Project[]> {
     }, 500); // Simulate network delay
   });
 }
+
+export async function getProject(slug: string): Promise<Project | undefined> {
+  const allProjects = await getProjects();
+  return allProjects.find((p) => p.url === `/portfolio/${slug}`);
+}
