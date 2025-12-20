@@ -55,13 +55,13 @@ export default function Home() {
       <section className="relative flex w-full flex-col items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0 bg-grid-pattern opacity-20 [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"></div>
         <div className="relative z-10 flex flex-col items-center justify-center p-4 text-center">
-        <div className="relative mb-8 h-[300px] w-[300px] md:h-[400px] md:w-[400px]">
+          <div className="relative h-[300px] w-[300px] md:h-[400px] md:w-[400px]">
             <div className="absolute inset-0 z-0 animate-pulse-slow rounded-full bg-primary/20 blur-3xl"></div>
             <Globe />
           </div>
 
           <div className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center">
-            <h1 className="text-4xl font-bold leading-tight text-foreground globe-shadow md:text-5xl lg:text-6xl">
+            <h1 className="whitespace-nowrap text-4xl font-bold leading-tight text-foreground globe-shadow md:text-5xl lg:text-6xl">
               Unleashing Innovation
             </h1>
             <p className="mt-4 max-w-2xl text-lg text-muted-foreground md:text-xl">
