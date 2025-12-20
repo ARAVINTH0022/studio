@@ -90,14 +90,18 @@ export default function AboutPage() {
       <section className="mt-16">
         <h2 className="text-center text-3xl font-bold">Meet Our Team</h2>
         <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {team.map((member) => (
-              <Card key={member.name} className="text-center">
-                <CardHeader>
-                  <CardTitle>{member.name}</CardTitle>
-                  <CardDescription>{member.role}</CardDescription>
-                </CardHeader>
-              </Card>
-            ))}
+          {team.map((member, i) => (
+            <Card
+              key={member.name}
+              className="animate-fade-in text-center"
+              style={{ animationDelay: `${i * 150}ms`, animationFillMode: 'both' }}
+            >
+              <CardHeader>
+                <CardTitle>{member.name}</CardTitle>
+                <CardDescription>{member.role}</CardDescription>
+              </CardHeader>
+            </Card>
+          ))}
         </div>
       </section>
     </div>
