@@ -61,6 +61,10 @@ export function Globe() {
           transform-style: preserve-3d;
           animation: rotate 12s linear infinite;
         }
+        
+        .circle.reverse {
+            animation: rotate 12s linear infinite reverse;
+        }
 
         .circle:before {
           content: '';
@@ -86,6 +90,7 @@ export function Globe() {
       `}</style>
       <div className="globe">
         <div className="circle"></div>
+        <div className="circle reverse"></div>
       </div>
     </div>
   );
