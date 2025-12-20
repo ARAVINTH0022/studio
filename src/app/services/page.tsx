@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Code, Cpu, Cloud, PenTool, CheckCircle } from 'lucide-react';
@@ -8,6 +9,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import type { Service } from '@/lib/definitions';
+import { InfiniteScroller } from '@/components/ui/infinite-scroller';
 
 const allServices: Service[] = [
   {
@@ -70,30 +72,34 @@ export default function ServicesPage() {
         </p>
       </section>
 
-      <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
-              {allServices.map((service, index) => (
-                  <Card key={`${service.title}-${index}`} className="flex h-full flex-col">
-                    <CardHeader className="flex-row items-start gap-4">
-                      <div className="flex size-12 items-center justify-center rounded-lg bg-primary/10">
-                         <service.icon className="size-6 text-primary" />
-                      </div>
-                      <div>
-                        <CardTitle className="text-2xl">{service.title}</CardTitle>
-                      </div>
-                    </CardHeader>
-                    <CardContent className="flex-grow">
-                      <p className="mb-6 text-muted-foreground">{service.description}</p>
-                      <ul className="space-y-3">
-                        {service.details.map((detail) => (
-                          <li key={detail} className="flex items-start">
-                            <CheckCircle className="mr-3 mt-1 size-5 shrink-0 text-primary" />
-                            <span>{detail}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </CardContent>
-                  </Card>
-              ))}
+      <div className="mt-12">
+        <InfiniteScroller>
+            {allServices.map((service, index) => (
+              <div key={`${service.title}-${index}`} className="w-[calc(50%-2rem)] px-4">
+                <Card className="flex h-full flex-col">
+                  <CardHeader className="flex-row items-start gap-4">
+                    <div className="flex size-12 items-center justify-center rounded-lg bg-primary/10">
+                       <service.icon className="size-6 text-primary" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-2xl">{service.title}</CardTitle>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="flex-grow">
+                    <p className="mb-6 text-muted-foreground">{service.description}</p>
+                    <ul className="space-y-3">
+                      {service.details.map((detail) => (
+                        <li key={detail} className="flex items-start">
+                          <CheckCircle className="mr-3 mt-1 size-5 shrink-0 text-primary" />
+                          <span>{detail}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+              </div>
+            ))}
+        </InfiniteScroller>
        </div>
     </div>
   );

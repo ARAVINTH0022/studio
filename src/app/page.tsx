@@ -8,13 +8,13 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { ArrowRight, Code, Cpu, Cloud, PenTool } from 'lucide-react';
+import { Code, Cpu, Cloud, PenTool } from 'lucide-react';
 import BlogPostCard from '@/components/blog-post-card';
 import { getPosts } from '@/lib/blog-data';
 import { Globe } from '@/components/ui/globe';
 import { useEffect, useState } from 'react';
 import type { Post } from '@/lib/definitions';
-import { Button } from '@/components/ui/button';
+import { InfiniteScroller } from '@/components/ui/infinite-scroller';
 
 export default function Home() {
   const [latestPosts, setLatestPosts] = useState<Post[]>([]);
@@ -52,16 +52,16 @@ export default function Home() {
 
   return (
     <div className="flex flex-col">
-       <section className="relative flex w-full flex-col items-center justify-center overflow-hidden">
+      <section className="relative flex w-full flex-col items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0 bg-grid-pattern opacity-20 [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"></div>
         <div className="relative z-10 flex flex-col items-center justify-center p-4 text-center">
-          <div className="relative mb-8 h-[300px] w-[300px] md:h-[400px] md:w-[400px]">
+        <div className="relative mb-8 h-[300px] w-[300px] md:h-[400px] md:w-[400px]">
             <div className="absolute inset-0 z-0 animate-pulse-slow rounded-full bg-primary/20 blur-3xl"></div>
             <Globe />
           </div>
 
           <div className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center">
-            <h1 className="text-4xl font-bold leading-tight text-foreground globe-shadow md:text-5xl lg:text-4xl">
+            <h1 className="text-4xl font-bold leading-tight text-foreground globe-shadow md:text-5xl lg:text-6xl">
               Unleashing Innovation
             </h1>
             <p className="mt-4 max-w-2xl text-lg text-muted-foreground md:text-xl">
@@ -79,21 +79,23 @@ export default function Home() {
           <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-muted-foreground">
             We provide a suite of services designed to elevate your digital presence and operational efficiency.
           </p>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12">
+            <InfiniteScroller>
               {services.map((service, index) => (
-                  <Card key={index} className="flex h-full flex-col text-center">
-                    <CardHeader>
-                      <div className="mx-auto mb-4 flex size-16 items-center justify-center rounded-full bg-primary/10">
-                        {service.icon}
-                      </div>
-                      <CardTitle>{service.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-muted-foreground">{service.description}</p>
-                    </CardContent>
-                  </Card>
+                <Card key={index} className="mx-4 flex h-full w-[350px] flex-col text-center">
+                  <CardHeader>
+                    <div className="mx-auto mb-4 flex size-16 items-center justify-center rounded-full bg-primary/10">
+                      {service.icon}
+                    </div>
+                    <CardTitle>{service.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground">{service.description}</p>
+                  </CardContent>
+                </Card>
               ))}
-            </div>
+            </InfiniteScroller>
+          </div>
         </div>
       </section>
 
@@ -106,10 +108,14 @@ export default function Home() {
             Stay updated with the latest trends and insights in technology and innovation.
           </p>
            {latestPosts.length > 0 ? (
-            <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-12">
+              <InfiniteScroller>
                 {latestPosts.map((post) => (
-                    <BlogPostCard key={post.slug} post={post} />
+                  <div key={post.slug} className="w-[380px] px-4">
+                    <BlogPostCard post={post} />
+                  </div>
                 ))}
+              </InfiniteScroller>
             </div>
             ) : (
             <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">

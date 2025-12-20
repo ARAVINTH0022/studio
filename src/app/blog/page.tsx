@@ -8,6 +8,7 @@ import BlogPostCard from '@/components/blog-post-card';
 import { getPosts } from '@/lib/blog-data';
 import { useEffect, useState } from 'react';
 import type { Post } from '@/lib/definitions';
+import { InfiniteScroller } from '@/components/ui/infinite-scroller';
 
 export default function BlogPage() {
   const [posts, setPosts] = useState<Post[]>([]);
@@ -40,10 +41,14 @@ export default function BlogPage() {
       </div>
 
       {posts.length > 0 ? (
-         <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+         <div className="mt-12">
+           <InfiniteScroller>
               {posts.map((post) => (
-                <BlogPostCard key={post.slug} post={post} />
+                <div key={post.slug} className="w-[380px] px-4">
+                  <BlogPostCard post={post} />
+                </div>
               ))}
+            </InfiniteScroller>
          </div>
       ) : (
         <div className="mt-16 text-center">
