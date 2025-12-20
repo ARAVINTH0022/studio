@@ -14,14 +14,21 @@ export function Globe() {
           height: 100%;
           border-radius: 50%;
           transform-style: preserve-3d;
-          animation: rotate-left 20s linear infinite;
           background-color: hsla(var(--primary), 0.1);
-          box-shadow: inset 0 0 50px hsl(var(--primary)),
-            inset 20px 0 60px hsl(var(--primary) / 0.8),
-            inset -20px 0 60px #0ff, inset 20px 0 300px hsl(var(--primary) / 0.7),
-            inset -20px 0 300px #0ff,
-            0 0 50px hsla(var(--primary), 0.8), -10px 0 60px hsl(var(--primary)),
-            10px 0 60px #0ff;
+          box-shadow: inset 0 0 25px hsl(var(--primary)),
+            inset 10px 0 30px hsl(var(--primary) / 0.8),
+            inset -10px 0 30px #0ff, inset 10px 0 150px hsl(var(--primary) / 0.7),
+            inset -10px 0 150px #0ff,
+            0 0 25px hsla(var(--primary), 0.8), -5px 0 30px hsl(var(--primary)),
+            5px 0 30px #0ff;
+        }
+
+        .globe.left {
+          animation: rotate-left 20s linear infinite;
+        }
+        
+        .globe.right {
+          animation: rotate-right 20s linear infinite;
         }
 
         .globe:before,
@@ -38,54 +45,30 @@ export function Globe() {
           left: 0;
           width: 100%;
           height: 100%;
-          animation: rotate-left 15s linear infinite;
         }
 
         .globe:after {
           top: 50%;
           left: 50%;
-          width: 150%;
-          height: 150%;
-          transform: translate(-50%, -50%);
-          animation: rotate-right 12s linear infinite;
-        }
-
-        .circle {
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          background: transparent;
-          border-radius: 50%;
-          transform-style: preserve-3d;
-        }
-        
-        .circle.left {
-            animation: rotate-left 18s linear infinite;
-        }
-
-        .circle.right {
-            animation: rotate-right 18s linear infinite;
-        }
-
-        .circle:before {
-          content: '';
-          position: absolute;
-          top: 50%;
-          left: 50%;
           width: 120%;
           height: 120%;
-          border-radius: 50%;
-          border: 1px dashed hsl(var(--primary));
+          transform: translate(-50%, -50%);
+        }
+
+        .globe.left:before {
+          animation: rotate-left 15s linear infinite;
         }
         
-        .circle.left:before {
-            animation: rotate-left 10s linear infinite;
+        .globe.right:before {
+          animation: rotate-right 15s linear infinite;
+        }
+
+        .globe.left:after {
+          animation: rotate-right 12s linear infinite;
         }
         
-        .circle.right:before {
-            animation: rotate-right 10s linear infinite;
+        .globe.right:after {
+           animation: rotate-left 12s linear infinite;
         }
 
         @keyframes rotate-left {
@@ -106,10 +89,8 @@ export function Globe() {
           }
         }
       `}</style>
-      <div className="globe">
-        <div className="circle left"></div>
-        <div className="circle right"></div>
-      </div>
+      <div className="globe left"></div>
+      <div className="globe right"></div>
     </div>
   );
 }
