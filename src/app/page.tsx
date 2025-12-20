@@ -61,7 +61,7 @@ export default function Home() {
             </div>
           </div>
           <div className="relative z-20">
-            <h1 className="whitespace-nowrap text-4xl font-bold leading-tight text-foreground globe-shadow animate-pop-in md:text-5xl lg:text-6xl">
+            <h1 className="whitespace-nowrap text-4xl font-bold leading-tight text-white globe-shadow animate-pop-in md:text-5xl lg:text-6xl">
               Unleashing Innovation
             </h1>
             <p className="mt-4 max-w-2xl text-lg text-muted-foreground md:text-xl">
