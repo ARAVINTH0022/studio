@@ -21,7 +21,7 @@ export default function BlogPostCard({ post }: BlogPostCardProps) {
   const postImage = PlaceHolderImages.find((img) => img.id === post.image);
   
   return (
-    <Card className="flex flex-col overflow-hidden">
+    <Card className="flex h-full flex-col overflow-hidden">
       {postImage && (
         <div className="relative h-48 w-full">
           <Image
@@ -44,7 +44,7 @@ export default function BlogPostCard({ post }: BlogPostCardProps) {
         </CardDescription>
       </CardHeader>
       <CardContent className="flex-grow">
-        <p className="text-muted-foreground">{post.summary}</p>
+        <p className="text-muted-foreground line-clamp-3">{post.summary}</p>
       </CardContent>
       <CardFooter>
         <Button asChild variant="link" className="p-0 text-primary">
