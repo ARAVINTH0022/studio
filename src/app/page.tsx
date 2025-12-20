@@ -57,12 +57,11 @@ export default function Home() {
         <div className="relative z-10 flex h-[500px] w-full flex-col items-center justify-center p-4 text-center md:h-[600px]">
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="relative h-[120%] w-[120%] max-w-6xl">
-              <div className="absolute inset-0 z-0 animate-pulse-slow rounded-full bg-primary/20 blur-3xl"></div>
               <Globe />
             </div>
           </div>
           <div className="relative z-20">
-            <h1 className="whitespace-nowrap text-4xl font-bold leading-tight text-foreground globe-shadow md:text-5xl lg:text-6xl">
+            <h1 className="whitespace-nowrap text-4xl font-bold leading-tight text-foreground globe-shadow animate-pop-in md:text-5xl lg:text-6xl">
               Unleashing Innovation
             </h1>
             <p className="mt-4 max-w-2xl text-lg text-muted-foreground md:text-xl">

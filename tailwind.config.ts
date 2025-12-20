@@ -99,6 +99,10 @@ export default {
           from: { opacity: '0', transform: 'translateY(-10px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
         },
+        'pop-in': {
+          from: { opacity: '0', transform: 'translateY(-10px) scale(0.95)' },
+          to: { opacity: '1', transform: 'translateY(0) scale(1)' },
+        },
         'scroll': {
           from: { transform: 'translateX(0)' },
           to: { transform: 'translateX(-50%)' },
@@ -109,6 +113,7 @@ export default {
         'accordion-up': 'accordion-up 0.2s ease-out',
         'pulse-slow': 'pulse-slow 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
         'fade-in': 'fade-in 0.5s ease-out',
+        'pop-in': 'pop-in 0.6s ease-out',
         'scroll': 'scroll 40s linear infinite',
       },
     },
