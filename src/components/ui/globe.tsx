@@ -10,11 +10,11 @@ export function Globe() {
         }
         .globe {
           position: relative;
-          width: 80%;
-          height: 80%;
+          width: 100%;
+          height: 100%;
           border-radius: 50%;
           transform-style: preserve-3d;
-          animation: rotate 15s linear infinite;
+          animation: rotate-left 20s linear infinite;
           background-color: hsla(var(--primary), 0.1);
           box-shadow: inset 0 0 50px hsl(var(--primary)),
             inset 20px 0 60px hsl(var(--primary) / 0.8),
@@ -38,7 +38,7 @@ export function Globe() {
           left: 0;
           width: 100%;
           height: 100%;
-          animation: rotate 10s linear infinite;
+          animation: rotate-left 15s linear infinite;
         }
 
         .globe:after {
@@ -47,7 +47,7 @@ export function Globe() {
           width: 150%;
           height: 150%;
           transform: translate(-50%, -50%);
-          animation: rotate 8s linear infinite reverse;
+          animation: rotate-right 12s linear infinite;
         }
 
         .circle {
@@ -59,11 +59,14 @@ export function Globe() {
           background: transparent;
           border-radius: 50%;
           transform-style: preserve-3d;
-          animation: rotate 12s linear infinite;
         }
         
-        .circle.reverse {
-            animation: rotate 12s linear infinite reverse;
+        .circle.left {
+            animation: rotate-left 18s linear infinite;
+        }
+
+        .circle.right {
+            animation: rotate-right 18s linear infinite;
         }
 
         .circle:before {
@@ -75,11 +78,17 @@ export function Globe() {
           height: 120%;
           border-radius: 50%;
           border: 1px dashed hsl(var(--primary));
-          transform: translate(-50%, -50%);
-          animation: rotate 7s linear infinite;
+        }
+        
+        .circle.left:before {
+            animation: rotate-left 10s linear infinite;
+        }
+        
+        .circle.right:before {
+            animation: rotate-right 10s linear infinite;
         }
 
-        @keyframes rotate {
+        @keyframes rotate-left {
           0% {
             transform: rotateY(0deg) rotateX(20deg);
           }
@@ -87,10 +96,19 @@ export function Globe() {
             transform: rotateY(360deg) rotateX(20deg);
           }
         }
+        
+        @keyframes rotate-right {
+          0% {
+            transform: rotateY(360deg) rotateX(20deg);
+          }
+          100% {
+            transform: rotateY(0deg) rotateX(20deg);
+          }
+        }
       `}</style>
       <div className="globe">
-        <div className="circle"></div>
-        <div className="circle reverse"></div>
+        <div className="circle left"></div>
+        <div className="circle right"></div>
       </div>
     </div>
   );
