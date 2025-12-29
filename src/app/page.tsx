@@ -15,14 +15,19 @@ import { Globe } from '@/components/ui/globe';
 import { useEffect, useState } from 'react';
 import type { Post } from '@/lib/definitions';
 import { InfiniteScroller } from '@/components/ui/infinite-scroller';
+import { Button } from '@/components/ui/button';
+import { ArrowRight } from 'lucide-react';
 
 export default function Home() {
   const [latestPosts, setLatestPosts] = useState<Post[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     async function fetchPosts() {
+      setIsLoading(true);
       const posts = await getPosts();
       setLatestPosts(posts.slice(0, 3));
+      setIsLoading(false);
     }
     fetchPosts();
   }, []);
@@ -107,7 +112,11 @@ export default function Home() {
           <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-muted-foreground">
             Stay updated with the latest trends and insights in technology and innovation.
           </p>
-           {latestPosts.length > 0 ? (
+           {isLoading ? (
+              <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                  {/* Placeholder for skeleton loaders if desired */}
+              </div>
+           ) : latestPosts.length > 0 ? (
             <div className="mt-12">
               <InfiniteScroller>
                 {latestPosts.map((post) => (
@@ -118,10 +127,17 @@ export default function Home() {
               </InfiniteScroller>
             </div>
             ) : (
-            <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-                {/* Skeleton loader can be placed here */}
+            <div className="mt-12 text-center text-muted-foreground">
+                <p>No recent posts. Check back soon!</p>
             </div>
             )}
+            <div className="mt-12 text-center">
+                <Button asChild>
+                    <Link href="/blog">
+                        View All Posts <ArrowRight className="ml-2" />
+                    </Link>
+                </Button>
+            </div>
         </div>
       </section>
 
