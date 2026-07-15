@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beagle — The Merry Scent Hound</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B6%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top-section">
+    <p class="eyebrow">Scent Hound &middot; Field Guide No. 161</p>
+    <h1 class="hero-title">Beagle</h1>
+    <p class="hero-tagline">A small hound with a nose for adventure and a bark that carries for miles.</p>
+    <a class="read-more" href="https://en.wikipedia.org/wiki/Beagle" target="_blank" rel="noopener">Read More on Wikipedia &rarr;</a>
+  </header>
+
+  <main>
+    <section class="image-section">
+      <div class="photo-frame">
+        <img id="beagle-photo" src="" alt="A photograph of a Beagle dog">
+        <p class="photo-caption">Loading a fresh Beagle photo&hellip;</p>
+      </div>
+      <a class="more-images" href="https://www.google.com/search?q=beagle+dog&tbm=isch" target="_blank" rel="noopener">More Images &rarr;</a>
+    </section>
+
+    <section class="trivia-section">
+      <h2 class="trivia-heading">Trail of Trivia</h2>
+      <ol class="trivia-list">
+        <li><span class="marker">01</span><div><strong>Nose first.</strong> A Beagle's sense of smell rivals a Bloodhound's, once trailing a scented mouse across a field in under a minute flat.</div></li>
+        <li><span class="marker">02</span><div><strong>Small but storied.</strong> Queen Elizabeth I kept "Pocket Beagles" small enough to ride along in a saddlebag.</div></li>
+        <li><span class="marker">03</span><div><strong>The world's most famous Beagle</strong> isn't real at all &mdash; it's Snoopy from Peanuts.</div></li>
+        <li><span class="marker">04</span><div><strong>Ship's namesake.</strong> HMS Beagle carried Charles Darwin on the voyage that shaped his theory of evolution.</div></li>
+        <li><span class="marker">05</span><div><strong>Talkative hounds.</strong> Beagles don't just bark &mdash; they "bay," a long, musical howl used to signal the pack during a hunt.</div></li>
+        <li><span class="marker">06</span><div><strong>Airport workers.</strong> The USDA's Beagle Brigade sniffs out smuggled fruit and meat in travelers' luggage worldwide.</div></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built for the AccioJob MERN Stack &mdash; Beagle project.</p>
+  </footer>
+
+  <script>
+    // Fetch a real, random Beagle photo at runtime from the Dog CEO API
+    const img = document.getElementById('beagle-photo');
+    const caption = document.querySelector('.photo-caption');
+
+    fetch('https://dog.ceo/api/breed/beagle/images/random')
+      .then(res => res.json())
+      .then(data => {
+        img.src = data.message;
+        caption.textContent = 'A very good Beagle, fetched fresh from the field.';
+      })
+      .catch(() => {
+        caption.textContent = "Couldn't fetch a photo right now — check your connection.";
+      });
+  </script>
+</body>
+</html>

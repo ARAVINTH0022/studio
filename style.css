@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap');
+
+:root {
+  --cream: #FBF3E6;
+  --ink: #2B2018;
+  --rust: #C1592B;
+  --navy: #1D3A4A;
+  --card: #FFFFFF;
+  --line: #E4D2B8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Work Sans', sans-serif;
+  line-height: 1.6;
+}
+
+/* ---- Top / hero section ---- */
+.top-section {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 5rem 1.5rem 3rem;
+  text-align: center;
+}
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin: 0 0 0.75rem;
+}
+
+.hero-title {
+  font-family: 'Fraunces', serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-size: clamp(3.5rem, 10vw, 6rem);
+  margin: 0;
+  line-height: 0.95;
+}
+
+.hero-tagline {
+  font-size: 1.15rem;
+  color: #5a4c3e;
+  max-width: 32rem;
+  margin: 1.25rem auto 2rem;
+}
+
+a.read-more, a.more-images {
+  display: inline-block;
+  font-weight: 600;
+  color: var(--navy);
+  text-decoration: none;
+  border-bottom: 2px solid var(--rust);
+  padding-bottom: 2px;
+  transition: opacity 0.15s ease;
+}
+a.read-more:hover, a.more-images:hover { opacity: 0.7; }
+a.read-more:focus-visible, a.more-images:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 4px;
+}
+
+main { max-width: 760px; margin: 0 auto; padding: 0 1.5rem; }
+
+/* ---- Image section ---- */
+.image-section {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.photo-frame {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.75rem;
+  box-shadow: 0 12px 30px -20px rgba(43, 32, 24, 0.4);
+}
+
+.photo-frame img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+  background: var(--line);
+  min-height: 220px;
+}
+
+.photo-caption {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: #8a7862;
+  margin: 0.6rem 0 0;
+}
+
+.image-section .more-images { margin-top: 1.25rem; }
+
+/* ---- Trivia section: dashed scent-trail signature ---- */
+.trivia-heading {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 1.9rem;
+  margin-bottom: 1.75rem;
+}
+
+.trivia-list {
+  list-style: none;
+  margin: 0 0 4rem;
+  padding: 0;
+  position: relative;
+}
+
+.trivia-list::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  bottom: 20px;
+  border-left: 2px dashed var(--rust);
+  opacity: 0.5;
+}
+
+.trivia-list li {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  position: relative;
+  padding: 0 0 1.75rem;
+}
+
+.trivia-list li:last-child { padding-bottom: 0; }
+
+.marker {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--cream);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.trivia-list li:nth-child(odd) .marker { background: var(--rust); }
+
+.trivia-list div { padding-top: 0.5rem; }
+
+.site-footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #8a7862;
+  padding: 2rem 1.5rem 3rem;
+}
+
+@media (max-width: 480px) {
+  .top-section { padding-top: 3.5rem; }
+  .trivia-list li { gap: 1rem; }
+}
